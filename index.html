@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فونت استوری</title>
+<meta name="claude:search" content="Font Story, a bilingual (Persian and English) story text maker with a Pro plan (monthly or yearly) shown on the page: type a line, choose from over forty Farsi and Latin fonts (Nastaliq, Kufi, script, poster) filtered by kind, fifteen text styles such as gradient, 3D, sticker, glitch and marker, colours and backgrounds, drag the text into place and save a 1080×1920 image for an Instagram story. Looks like a dark phone story editor with a live 9:16 preview beside the controls. Also called a story font app, Instagram text editor or typography poster maker.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&family=Lalezar&family=Noto+Naskh+Arabic:wght@400;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Markazi+Text:wght@400;700&family=Mirza:wght@400;700&family=Lateef&family=Jomhuria&family=Rakkas&family=Katibeh&family=Changa:wght@400;800&family=Harmattan:wght@400;700&family=Playfair+Display:wght@700&family=Bebas+Neue&family=Pacifico&family=Caveat:wght@700&family=Anton&family=Space+Grotesk:wght@700&family=Noto+Nastaliq+Urdu:wght@700&family=Gulzar&family=Noto+Kufi+Arabic:wght@900&family=Noto+Sans+Arabic:wght@900&family=Cairo:wght@900&family=El+Messiri:wght@700&family=Lemonada:wght@700&family=Readex+Pro:wght@700&family=Kufam:wght@900&family=Marhey:wght@700&family=Blaka&family=Baloo+Bhaijaan+2:wght@800&family=Lobster&family=Righteous&family=Abril+Fatface&family=Permanent+Marker&family=Bungee&family=Monoton&family=Dancing+Script:wght@700&family=Great+Vibes&family=Oswald:wght@700&family=Montserrat:wght@900&family=Archivo+Black&family=Shrikhand&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident phone-camera tool, fast and playful, nothing in the way of the story.
+   IDEA: the story editor screen itself — a 9:16 frame on a dark stage, tools in a side drawer.
+   PICTURE: the live story canvas, large, with your text on it; it is the working thing.
+   COLOUR and TYPE: stage near-black, white ink, one hot coral accent; Vazirmatn for the UI.
+   LAYOUT: canvas left, controls right on wide screens; canvas on top, controls below on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#0e0e10);--panel:light-dark(#ffffff,#18181b);--line:light-dark(#e3dfd9,#2a2a2f);--ink:light-dark(#141414,#f4f4f5);--mute:light-dark(#6b6b70,#a1a1aa);--acc:#ff4d5e;--accInk:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1{font:900 clamp(26px,4vw,36px)/1.05 Vazirmatn,sans-serif;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px) 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.stage{position:sticky;top:16px;display:grid;justify-items:center;gap:12px}
+.phone{width:100%;max-width:400px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 0 0 8px light-dark(#1b1b1d,#26262b);position:relative;touch-action:none}
+.phone canvas{width:100%;height:100%;display:block;cursor:grab}
+.phone canvas:active{cursor:grabbing}
+.hint{font-size:13px;color:var(--mute);text-align:center}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:700}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.btn.pro{background:linear-gradient(135deg,#ff4d5e,#ffb347);color:#fff;border:0}
+#lang{font-family:Vazirmatn,sans-serif}
+.btn.p{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.stage{position:static}.phone{max-width:340px}}
+</style>
+<div class="app">
+  <div class="top">
+    <div><h1 data-t="title"></h1><p data-t="sub"></p></div>
+    <div class="acts"><a class="btn pro" href="#pro" data-t="goPro"></a><button class="btn" id="lang" type="button"></button><button class="btn" id="undo" type="button" data-t="undo"></button><button class="btn" id="reset" type="button" data-t="reset"></button></div>
+  </div>
+  <div class="grid">
+    <div class="stage">
+      <div class="phone"><canvas id="cv" width="1080" height="1920"></canvas></div>
+      <div class="hint" data-t="hint"></div>
+      <div class="acts"><button class="btn p" id="save" type="button" data-t="save"></button><button class="btn" id="copy" type="button" data-t="copy"></button></div>
+    </div>
+
+<style>
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2.4vw,24px);display:grid;gap:22px}
+.sec h2{font-size:15px;font-weight:700;margin:0 0 10px;color:var(--mute)}
+textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);font-size:17px;line-height:1.7}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;max-height:360px;overflow:auto;padding:2px}
+.fonts button{min-height:64px;border:1px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;display:grid;place-items:center;padding:6px;line-height:1.2}
+.fonts button b{font-size:22px;font-weight:inherit}
+.fonts button[hidden]{display:none}
+.fonts button,.chips button{position:relative}
+[data-pro]::after{content:"PRO";position:absolute;top:-7px;inset-inline-end:-5px;font:800 10px/1 Vazirmatn,sans-serif;letter-spacing:.02em;background:linear-gradient(135deg,#ff4d5e,#ffb347);color:#fff;padding:4px 6px;border-radius:999px}
+.isPro [data-pro]::after{display:none}
+.fonts button small{font:12px Vazirmatn,sans-serif;color:var(--mute);margin-top:2px}
+.on{border-color:var(--acc)!important;box-shadow:0 0 0 2px var(--acc) inset}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw label{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px dashed var(--mute);cursor:pointer;font-size:12px;position:relative;overflow:hidden}
+.sw input[type=color]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+.bgs button{aspect-ratio:9/14;border-radius:10px;border:2px solid var(--line);cursor:pointer}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.row output{text-align:left;color:var(--mute);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.up{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;border:1px dashed var(--mute);cursor:pointer}
+.up input{display:none}
+</style>
+    <div class="panel">
+      <div class="sec"><h2 data-t="text"></h2><textarea id="txt" dir="auto" spellcheck="false"></textarea></div>
+      <div class="sec"><h2 data-t="font"></h2><div class="chips" id="fcat" style="margin-bottom:10px"></div><div class="fonts" id="fonts"></div></div>
+      <div class="sec"><h2 data-t="style"></h2><div class="chips" id="styles"></div></div>
+      <div class="sec"><h2 data-t="color"></h2><div class="sw" id="colors"></div></div>
+      <div class="sec"><h2 data-t="align"></h2><div class="chips" id="aligns"></div></div>
+      <div class="sec"><h2 data-t="sizes"></h2>
+        <div class="row"><span data-t="size"></span><input type="range" id="size" min="40" max="220"><output id="sizeO"></output></div>
+        <div class="row"><span data-t="lh"></span><input type="range" id="lh" min="100" max="220"><output id="lhO"></output></div>
+        <div class="row"><span data-t="op"></span><input type="range" id="op" min="20" max="100"><output id="opO"></output></div>
+      </div>
+      <div class="sec"><h2 data-t="bg"></h2><div class="bgs" id="bgs"></div>
+        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label class="up"><span data-t="photo"></span><input type="file" id="img" accept="image/*"></label>
+        <div class="row" style="flex:1;grid-template-columns:5em minmax(0,1fr) 3em"><span data-t="dim"></span><input type="range" id="dim" min="0" max="80"><output id="dimO"></output></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.proband{background:#120b0d;color:#fff;padding:clamp(36px,5vw,72px) max(4vw,14px);margin-top:28px}
+.proin{max-width:1040px;margin:0 auto;display:grid;gap:22px;justify-items:center;text-align:center}
+.proin h2{font:900 clamp(30px,4.6vw,48px)/1.05 Vazirmatn,sans-serif;margin:0;text-wrap:balance}
+.proin h2 span{background:linear-gradient(135deg,#ff4d5e,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent}
+.proin>p{margin:0;color:#c9c3c4;max-width:56ch}
+.seg{display:inline-flex;background:#231a1c;border-radius:999px;padding:5px;gap:4px}
+.seg button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:none;color:#ddd;cursor:pointer;font-weight:700}
+.seg button.on{background:#fff;color:#120b0d;box-shadow:none}
+.seg small{color:#ff8a5b;font-weight:800;margin-inline-start:6px}
+.seg button.on small{color:#e63946}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:100%;text-align:start}
+.plan{background:#1c1416;border:1px solid #33272a;border-radius:24px;padding:26px;display:grid;gap:14px;align-content:start}
+.plan.best{background:linear-gradient(160deg,#2a1417,#1c1416 60%);border:2px solid #ff4d5e}
+.plan h3{margin:0;font-size:20px}
+.price{font:900 clamp(34px,4vw,44px)/1 Vazirmatn,sans-serif;white-space:nowrap}
+.price small{font-size:15px;font-weight:400;color:#b9b1b3}
+.per{color:#b9b1b3;font-size:14px;min-height:1.5em}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.plan li{padding-inline-start:28px;position:relative;font-size:15px}
+.plan li::before{content:"";position:absolute;inset-inline-start:0;top:.35em;width:16px;height:9px;border:solid #06d6a0;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.plan li.no{color:#7d7477}.plan li.no::before{border-color:#5a5153;width:14px;height:0;transform:none;top:.75em}
+.plan .btn{width:100%;justify-content:center}
+.plan .btn.ghost{background:none;color:#fff;border-color:#4a3c40}
+.sample{font-size:13px;color:#8f8689}
+@media(max-width:640px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="proband" id="pro">
+  <div class="proin">
+    <h2 data-t="proTitle"></h2>
+    <p data-t="proSub"></p>
+    <div class="seg" id="cycle"><button type="button" data-v="m" data-t="monthly"></button><button type="button" data-v="y"><span data-t="yearly"></span><small data-t="save33"></small></button></div>
+    <div class="plans">
+      <div class="plan"><h3 data-t="free"></h3><div class="price" id="pFree"></div><div class="per" data-t="forever"></div>
+        <ul id="fFree"></ul><button class="btn ghost" type="button" id="useFree" data-t="current"></button></div>
+      <div class="plan best"><h3 data-t="proName"></h3><div class="price" id="pPro"></div><div class="per" id="pPer"></div>
+        <ul id="fPro"></ul><button class="btn p" type="button" id="buy"></button></div>
+    </div>
+    <div class="sample" data-t="sample"></div>
+  </div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;place-items:center;padding:20px;z-index:10}
+.modal.show{display:grid}
+.mbox{background:var(--panel);border-radius:22px;padding:18px;max-width:420px;width:100%;display:grid;gap:12px;text-align:center;max-height:94vh;overflow:auto}
+.mbox img{width:100%;max-width:260px;margin:0 auto;border-radius:14px;display:block}
+.mbox p{margin:0;font-size:15px;color:var(--mute)}
+.mbox .wm{color:var(--ink);background:light-dark(#fff1e6,#2a1d17);padding:10px 12px;border-radius:12px}
+.mbox .wm a{color:var(--acc);font-weight:700}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:11}
+.toast.show{opacity:1}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="mbox"><img id="out" alt=""><p data-t="saveHint"></p><p class="wm" id="wmNote" hidden><span data-t="wmNote"></span> <a href="#pro" id="wmPro" data-t="goPro"></a></p><button class="btn p" id="close" type="button" data-t="close"></button></div>
+</div>
+<div class="modal" id="pay" role="dialog" aria-modal="true">
+  <div class="mbox"><h3 id="payTitle" style="margin:0;font-size:22px"></h3><div id="payPrice" style="font:900 34px/1.1 Vazirmatn,sans-serif"></div><p data-t="payNote"></p><button class="btn p" id="payClose" type="button" data-t="close"></button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const FONTS=[
+ ['Vazirmatn','وزیر',900,'fa','Vazir'],['Lalezar','لاله‌زار',400,'fa','Lalezar'],['Changa','چنگا',800,'fa','Changa'],['Reem Kufi','کوفی',700,'fa','Kufi'],
+ ['Aref Ruqaa','رقعه',700,'fa hand','Ruqaa'],['Amiri','امیری',700,'fa','Amiri'],['Noto Naskh Arabic','نسخ',700,'fa','Naskh'],['Markazi Text','مرکزی',700,'fa','Markazi'],
+ ['Mirza','میرزا',700,'fa','Mirza'],['Lateef','لطیف',400,'fa','Lateef'],['Harmattan','هرمتان',700,'fa','Harmattan'],['Jomhuria','جمهوریه',400,'fa','Jomhuria'],
+ ['Rakkas','رقاص',400,'fa','Rakkas'],['Katibeh','کتیبه',400,'fa','Katibeh'],['Playfair Display','Playfair',700,'en','Playfair'],['Bebas Neue','Bebas',400,'en','Bebas'],
+ ['Anton','Anton',400,'en','Anton'],['Space Grotesk','Grotesk',700,'en','Grotesk'],['Pacifico','Pacifico',400,'en hand','Pacifico'],['Caveat','Caveat',700,'en hand','Caveat'],
+ ['Noto Nastaliq Urdu','نستعلیق',700,'fa hand','Nastaliq'],['Gulzar','گلزار',400,'fa hand','Gulzar'],['Noto Kufi Arabic','کوفی ضخیم',900,'fa','Kufi Black'],['Noto Sans Arabic','سنس',900,'fa','Sans'],
+ ['Cairo','قاهره',900,'fa','Cairo'],['El Messiri','مسیری',700,'fa','Messiri'],['Lemonada','لیموناد',700,'fa','Lemonada'],['Readex Pro','ریدکس',700,'fa','Readex'],
+ ['Kufam','کوفام',900,'fa','Kufam'],['Marhey','مرحی',700,'fa hand','Marhey'],['Blaka','بلاکا',400,'fa','Blaka'],['Baloo Bhaijaan 2','بالو',800,'fa','Baloo'],
+ ['Lobster','Lobster',400,'en hand','Lobster'],['Righteous','Righteous',400,'en','Righteous'],['Abril Fatface','Abril',400,'en','Abril'],['Permanent Marker','Marker',400,'en hand','Marker'],
+ ['Bungee','Bungee',400,'en','Bungee'],['Monoton','Monoton',400,'en','Monoton'],['Dancing Script','Dancing',700,'en hand','Dancing'],['Great Vibes','Great Vibes',400,'en hand','Great Vibes'],
+ ['Oswald','Oswald',700,'en','Oswald'],['Montserrat','Montserrat',900,'en','Montserrat'],['Archivo Black','Archivo',400,'en','Archivo'],['Shrikhand','Shrikhand',400,'en','Shrikhand'],
+ ['Press Start 2P','Pixel',400,'en','Pixel']];
+const FCAT=[['all','همه','All'],['fa','فارسی','Persian'],['en','انگلیسی','English'],['hand','دست‌نویس','Handwritten']];
+let fcat='all';
+const STYLES=[['plain','ساده','Plain'],['box','کادر رنگی','Colour box'],['pill','کپسولی','Pill'],['soft','کادر نیمه‌شفاف','Soft box'],['marker','ماژیک','Marker'],['underline','زیرخط','Underline'],['outline','دورخط','Outline'],['hollow','توخالی','Hollow'],['sticker','استیکری','Sticker'],['shadow','سایه','Shadow'],['retro','رترو','Retro'],['extrude','سه‌بعدی','3D'],['neon','نئون','Neon'],['grad','گرادینت','Gradient'],['glitch','گلیچ','Glitch']];
+const FREE_STYLES=['plain','box','soft','outline','shadow','neon'],FREE_FONTS=20;
+const COLORS=['#ffffff','#111111','#ff4d5e','#ffb703','#ffe066','#06d6a0','#3a86ff','#8ecae6','#f72585','#cdb4db','#a3b18a','#e9c46a'];
+const ALIGNS=[['right','راست','Right'],['center','وسط','Centre'],['left','چپ','Left']];
+const BGS=[['solid','#111111'],['solid','#f4efe6'],['solid','#ff4d5e'],['solid','#1d3557'],['solid','#2a9d8f'],
+ ['grad',['#ff6b6b','#ffb347']],['grad',['#0f2027','#2c5364']],['grad',['#fbc2eb','#a6c1ee']],['grad',['#f7971e','#ffd200']],
+ ['grad',['#11998e','#38ef7d']],['grad',['#232526','#414345']],['grad',['#ee0979','#ff6a00']]];
+const DEF={text:'هر روز یک قدم\nبه رویاهات نزدیک‌تر شو',font:0,style:'box',color:'#ffffff',align:'center',size:96,lh:150,op:100,bg:5,dim:30,x:540,y:960};
+const KEY='fontStory.v1r',LK='fontStory.lang';
+const T={
+ fa:{title:'فونت استوری',sub:'متن بنویس، فونت و استایل انتخاب کن، تصویر استوری بگیر.',goPro:'ارتقا به پرو',other:'English',undo:'برگرد',reset:'شروع دوباره',hint:'متن را با انگشت یا موس جابه‌جا کن · دابل‌کلیک = وسط',save:'ساخت تصویر استوری',copy:'کپی تصویر',
+  text:'متن',font:'فونت',style:'استایل متن',color:'رنگ متن',align:'چیدمان',sizes:'اندازه و فاصله',size:'اندازه',lh:'فاصله خطوط',op:'شفافیت کادر',bg:'پس‌زمینه',photo:'عکس خودت',dim:'تیرگی عکس',
+  saveHint:'روی تصویر انگشت نگه دار (یا راست‌کلیک) و «ذخیره تصویر» را بزن.',close:'بستن',wmNote:'این تصویر فونت یا استایل پرو دارد و با واترمارک ساخته شد.',
+  canvas:'پیش‌نمایش استوری',out:'تصویر استوری ساخته‌شده',noUndo:'چیزی برای برگشت نیست',resetT:'برگشت به حالت اول',photoT:'عکس اضافه شد',copied:'تصویر کپی شد',noCopy:'کپی پشتیبانی نشد؛ از «ساخت تصویر» استفاده کن',proPick:'این مورد پرو است؛ در خروجی رایگان واترمارک می‌خورد',
+  proTitle:'استوری‌هات رو <span>حرفه‌ای</span> کن',proSub:'همه‌ی فونت‌ها و استایل‌ها، خروجی بدون واترمارک، برای هر روزِ پیجت.',monthly:'ماهانه',yearly:'سالانه',save33:'٪۳۳ کمتر',
+  free:'رایگان',proName:'پرو',forever:'برای همیشه',current:'پلن فعلی شما',perM:'در ماه، هر ماه تمدید',perY:'در سال · معادل {m} در ماه',buyM:'خرید اشتراک ماهانه',buyY:'خرید اشتراک سالانه',
+  payNote:'درگاه پرداخت هنوز به این صفحه وصل نشده است؛ پرداخت انجام نمی‌شود و هیچ مبلغی کسر نمی‌شود.',payTitle:'اشتراک پرو · {c}',
+  sample:'قیمت‌ها نمونه‌اند و پرداخت هنوز فعال نیست.',
+  fFree:[['۲۰ فونت فارسی و انگلیسی',1],['۶ استایل متن پایه',1],['پس‌زمینه رنگی و عکس خودت',1],['۲۵ فونت ویژه (نستعلیق، کوفی، اسکریپت…)',0],['۹ استایل ویژه (سه‌بعدی، گلیچ، استیکری…)',0],['خروجی بدون واترمارک',0]],
+  fPro:['همه‌ی ۴۵ فونت، از نستعلیق تا پیکسلی','همه‌ی ۱۵ استایل متن','خروجی بدون واترمارک','پس‌زمینه رنگی و عکس خودت','فونت‌ها و استایل‌های تازه با هر به‌روزرسانی'],
+  price:{m:'۹۹٬۰۰۰',y:'۷۹۰٬۰۰۰',ym:'۶۶٬۰۰۰',free:'۰',cur:'تومان'},deft:'هر روز یک قدم\nبه رویاهات نزدیک‌تر شو'},
+ en:{title:'Font Story',sub:'Type your text, pick a font and style, get your story image.',goPro:'Go Pro',other:'فارسی',undo:'Undo',reset:'Start over',hint:'Drag the text with a finger or mouse · double-click to centre',save:'Make story image',copy:'Copy image',
+  text:'Text',font:'Font',style:'Text style',color:'Text colour',align:'Alignment',sizes:'Size and spacing',size:'Size',lh:'Line spacing',op:'Box opacity',bg:'Background',photo:'Your photo',dim:'Photo dim',
+  saveHint:'Long-press the image (or right-click) and choose “Save image”.',close:'Close',wmNote:'This image uses a Pro font or style, so it was made with a watermark.',
+  canvas:'Story preview',out:'Finished story image',noUndo:'Nothing to undo',resetT:'Back to the start',photoT:'Photo added',copied:'Image copied',noCopy:'Copy is not supported here; use “Make story image”',proPick:'This one is Pro; free exports get a watermark',
+  proTitle:'Make your stories look <span>pro</span>',proSub:'Every font and style, exports without a watermark, for every day on your page.',monthly:'Monthly',yearly:'Yearly',save33:'35% off',
+  free:'Free',proName:'Pro',forever:'forever',current:'Your current plan',perM:'per month, renews monthly',perY:'per year · {m} a month',buyM:'Get monthly',buyY:'Get yearly',
+  payNote:'The payment gateway is not connected to this page yet, so nothing is charged.',payTitle:'Pro plan · {c}',
+  sample:'Prices are samples and payment is not live yet.',
+  fFree:[['20 Persian and English fonts',1],['6 basic text styles',1],['Colour backgrounds and your own photo',1],['25 premium fonts (Nastaliq, Kufi, script…)',0],['9 premium styles (3D, glitch, sticker…)',0],['Exports without a watermark',0]],
+  fPro:['All 45 fonts, from Nastaliq to pixel','All 15 text styles','Exports without a watermark','Colour backgrounds and your own photo','New fonts and styles with each update'],
+  price:{m:'$4.99',y:'$39',ym:'$3.25',free:'$0',cur:''},deft:'One step a day\ncloser to your dreams'}};
+let lang='fa',cycle='y';const IS_PRO=false;
+try{lang=localStorage.getItem(LK)==='en'?'en':'fa'}catch(e){}
+const t=k=>T[lang][k],L=()=>lang==='fa'?0:1;
+let S=Object.assign({},DEF),hist=[],photo=null;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S=Object.assign({},DEF,s)}catch(e){}
+
+const $=id=>document.getElementById(id),cv=$('cv'),cx=cv.getContext('2d'),W=1080,H=1920;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isRTL=t=>/[؀-ۿ]/.test(t);
+
+function snap(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+
+function contrast(hex){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150?'#111111':'#ffffff'}
+function shade(hex,f){const n=parseInt(hex.slice(1),16),m=v=>Math.round(Math.min(255,Math.max(0,v*f)));return `rgb(${m(n>>16)},${m(n>>8&255)},${m(n&255)})`}
+function hue(hex,d){const n=parseInt(hex.slice(1),16);let r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const e=mx-mn;s=l>.5?e/(2-mx-mn):e/(mx+mn);h=mx===r?(g-b)/e+(g<b?6:0):mx===g?(b-r)/e+2:(r-g)/e+4;h*=60}if(s<.15){s=.85;h=d>0?330:200}return `hsl(${(h+d+360)%360},${Math.round(s*100)}%,${Math.round(Math.min(.62,Math.max(.45,l))*100)}%)`}
+function rgba(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+
+function drawBg(c){
+ const b=BGS[S.bg]||BGS[0];
+ if(photo){const r=Math.max(W/photo.width,H/photo.height),w=photo.width*r,h=photo.height*r;c.drawImage(photo,(W-w)/2,(H-h)/2,w,h);c.fillStyle=`rgba(0,0,0,${S.dim/100})`;c.fillRect(0,0,W,H);return}
+ if(b[0]==='solid'){c.fillStyle=b[1]}else{const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,b[1][0]);g.addColorStop(1,b[1][1]);c.fillStyle=g}
+ c.fillRect(0,0,W,H);
+}
+function wrap(c,text,max){
+ const out=[];for(const para of text.split('\n')){const words=para.split(/ +/);let line='';
+  for(const w of words){const t=line?line+' '+w:w;if(c.measureText(t).width>max&&line){out.push(line);line=w}else line=t}
+  out.push(line)}return out;
+}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+
+function render(c){
+ c.clearRect(0,0,W,H);drawBg(c);
+ const f=FONTS[S.font]||FONTS[0],sz=S.size,lh=sz*S.lh/100,txt=S.text.trim()||' ';
+ c.font=`${f[2]} ${sz}px "${f[0]}"`;c.textBaseline='middle';
+ c.direction=isRTL(txt)?'rtl':'ltr';
+ const lines=wrap(c,txt,W-200),tot=lines.length*lh,pad=sz*.32;
+ const ax=S.align==='center'?S.x:S.align==='right'?Math.min(W-80,S.x+380):Math.max(80,S.x-380);
+ c.textAlign=S.align;
+ lines.forEach((ln,i)=>{
+  const y=S.y-tot/2+lh*(i+.5),w=c.measureText(ln).width;if(!ln)return;
+  const left=S.align==='center'?ax-w/2:S.align==='right'?ax-w:ax;
+  c.save();c.lineJoin='round';const st=S.style,col=S.color,ct=contrast(col);c.fillStyle=col;
+  if(st==='box'||st==='soft'||st==='pill'){
+   c.fillStyle=st==='soft'?`rgba(0,0,0,${.55*S.op/100})`:rgba(col,S.op/100);
+   const p=st==='pill'?pad*1.5:pad;rr(c,left-p,y-lh/2-2,w+p*2,lh+4,st==='pill'?(lh+4)/2:sz*.22);c.fill();
+   c.fillStyle=st==='soft'?col:ct;
+  }
+  if(st==='marker'){c.fillStyle=rgba(col,.85*S.op/100);c.beginPath();const t=y-lh*.36,bt=y+lh*.4;c.moveTo(left-pad*.6,t+sz*.05);c.lineTo(left+w+pad*.6,t-sz*.03);c.lineTo(left+w+pad*.4,bt);c.lineTo(left-pad*.4,bt+sz*.04);c.closePath();c.fill();c.fillStyle=ct}
+  if(st==='underline'){const uh=Math.max(6,sz*.08);rr(c,left,y+lh*.38,w,uh,uh/2);c.fill()}
+  if(st==='outline'){c.lineWidth=sz*.12;c.strokeStyle=ct;c.strokeText(ln,ax,y)}
+  if(st==='hollow'){c.lineWidth=Math.max(3,sz*.035);c.strokeStyle=col;c.strokeText(ln,ax,y);c.restore();return}
+  if(st==='sticker'){c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowOffsetY=sz*.05;c.shadowBlur=sz*.12;c.lineWidth=sz*.24;c.strokeStyle=col==='#ffffff'?'#111111':'#ffffff';c.strokeText(ln,ax,y);c.restore()}
+  if(st==='shadow'){c.shadowColor='rgba(0,0,0,.55)';c.shadowOffsetY=sz*.06;c.shadowBlur=sz*.18}
+  if(st==='retro'){const o=sz*.07;c.fillStyle=hue(col,180);c.fillText(ln,ax+o,y+o);c.lineWidth=sz*.03;c.strokeStyle=ct;c.strokeText(ln,ax,y);c.fillStyle=col}
+  if(st==='extrude'){const n=14,d=sz*.008;c.fillStyle=shade(col,.45);for(let k=n;k>0;k--)c.fillText(ln,ax+k*d,y+k*d);c.fillStyle=col}
+  if(st==='neon'){c.shadowColor=col;c.shadowBlur=sz*.45;c.fillText(ln,ax,y);c.shadowBlur=sz*.18;c.fillStyle='#ffffff'}
+  if(st==='grad'){const g=c.createLinearGradient(left,y-lh/2,left+w,y+lh/2);g.addColorStop(0,col==='#ffffff'||col==='#111111'?hue(col,-1):col);g.addColorStop(1,hue(col,70));c.fillStyle=g}
+  if(st==='glitch'){const o=sz*.045;c.globalAlpha=.9;c.fillStyle='#00e5ff';c.fillText(ln,ax-o,y);c.fillStyle='#ff2e88';c.fillText(ln,ax+o,y);c.globalAlpha=1;c.fillStyle=col}
+  c.fillText(ln,ax,y);c.restore();
+ });
+}
+function draw(){render(cx);save();sync()}
+
+function sync(){
+ for(const b of document.querySelectorAll('#fonts button'))b.classList.toggle('on',+b.dataset.i===S.font);
+ for(const b of document.querySelectorAll('#fcat button'))b.classList.toggle('on',b.dataset.v===fcat);
+ for(const b of document.querySelectorAll('#fonts button'))b.hidden=fcat!=='all'&&!b.dataset.c.split(' ').includes(fcat);
+ for(const b of document.querySelectorAll('#styles button'))b.classList.toggle('on',b.dataset.v===S.style);
+ for(const b of document.querySelectorAll('#aligns button'))b.classList.toggle('on',b.dataset.v===S.align);
+ for(const b of document.querySelectorAll('#colors button'))b.classList.toggle('on',b.dataset.v===S.color);
+ for(const b of document.querySelectorAll('#bgs button'))b.classList.toggle('on',!photo&&+b.dataset.i===S.bg);
+ for(const k of ['size','lh','op','dim']){$(k).value=S[k];$(k+'O').textContent=S[k]}
+ if($('txt').value!==S.text)$('txt').value=S.text;
+}
+
+function buildUI(){
+ const li=L(),root=document.documentElement;root.lang=lang;root.dir=lang==='fa'?'rtl':'ltr';document.title=t('title');
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=t(e.dataset.t);if(e.dataset.t==='proTitle')e.innerHTML=v;else e.textContent=v});
+ $('lang').textContent=t('other');cv.setAttribute('aria-label',t('canvas'));$('out').alt=t('out');
+ $('fcat').innerHTML=FCAT.map(c=>`<button type="button" data-v="${c[0]}">${c[1+li]}</button>`).join('');
+ $('fonts').innerHTML=FONTS.map((f,i)=>`<button type="button" data-i="${i}" data-c="${f[3]}"${i>=FREE_FONTS?' data-pro':''} style="font-family:'${esc(f[0])}';font-weight:${f[2]}"><b>${f[3].startsWith('fa')?'سلام':'Hello'}</b><small>${esc(li?f[4]:f[1])}</small></button>`).join('');
+ $('styles').innerHTML=STYLES.map(s=>`<button type="button" data-v="${s[0]}"${FREE_STYLES.includes(s[0])?'':' data-pro'}>${s[1+li]}</button>`).join('');
+ $('aligns').innerHTML=ALIGNS.map(s=>`<button type="button" data-v="${s[0]}">${s[1+li]}</button>`).join('');
+ $('colors').innerHTML=COLORS.map(c=>`<button type="button" data-v="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')+`<label>+<input type="color" id="pick"></label>`;
+ $('bgs').innerHTML=BGS.map((b,i)=>`<button type="button" data-i="${i}" aria-label="${i+1}" style="background:${b[0]==='solid'?b[1]:`linear-gradient(135deg,${b[1][0]},${b[1][1]})`}"></button>`).join('');
+ $('pick').oninput=e=>{S.color=e.target.value;draw()};$('pick').onchange=()=>snap();
+ $('fFree').innerHTML=t('fFree').map(f=>`<li${f[1]?'':' class="no"'}>${esc(f[0])}</li>`).join('');
+ $('fPro').innerHTML=t('fPro').map(f=>`<li>${esc(f)}</li>`).join('');
+ document.body.classList.toggle('isPro',IS_PRO);
+ prices();draw();
+}
+function prices(){
+ const p=t('price'),cur=p.cur?` <small>${p.cur}</small>`:'';
+ $('pFree').innerHTML=esc(p.free)+cur;
+ $('pPro').innerHTML=esc(cycle==='m'?p.m:p.y)+cur;
+ $('pPer').textContent=cycle==='m'?t('perM'):t('perY').replace('{m}',p.ym+(p.cur?' '+p.cur:''));
+ $('buy').textContent=cycle==='m'?t('buyM'):t('buyY');
+ for(const b of document.querySelectorAll('#cycle button'))b.classList.toggle('on',b.dataset.v===cycle);
+}
+const set=(k,v)=>{snap();S[k]=v;draw()};
+$('fonts').onclick=e=>{const b=e.target.closest('button');if(b){set('font',+b.dataset.i);if('pro' in b.dataset&&!IS_PRO)toast(t('proPick'))}};
+$('fcat').onclick=e=>{const b=e.target.closest('button');if(b){fcat=b.dataset.v;sync()}};
+$('styles').onclick=e=>{const b=e.target.closest('button');if(b){set('style',b.dataset.v);if('pro' in b.dataset&&!IS_PRO)toast(t('proPick'))}};
+$('aligns').onclick=e=>{const b=e.target.closest('button');if(b)set('align',b.dataset.v)};
+$('colors').onclick=e=>{const b=e.target.closest('button');if(b)set('color',b.dataset.v)};
+$('bgs').onclick=e=>{const b=e.target.closest('button');if(b){photo=null;set('bg',+b.dataset.i)}};
+let tTimer;$('txt').oninput=e=>{clearTimeout(tTimer);tTimer=setTimeout(snap,600);S.text=e.target.value;draw()};
+for(const k of ['size','lh','op','dim']){$(k).onpointerdown=snap;$(k).oninput=e=>{S[k]=+e.target.value;draw()}}
+$('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{photo=im;draw();toast(t('photoT'))};im.src=URL.createObjectURL(f)};
+
+$('undo').onclick=()=>{const p=hist.pop();if(!p)return toast(t('noUndo'));S=JSON.parse(p);draw()};
+$('reset').onclick=()=>{snap();S=Object.assign({},DEF,{text:t('deft').replace(/\\n/g,'\n')});photo=null;draw();toast(t('resetT'))};
+
+let drag=null;
+const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+cv.onpointerdown=e=>{snap();const [x,y]=pos(e);drag=[x-S.x,y-S.y];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;const [x,y]=pos(e);S.x=Math.round(Math.min(W-60,Math.max(60,x-drag[0])));S.y=Math.round(Math.min(H-60,Math.max(60,y-drag[1])));render(cx)};
+cv.onpointerup=cv.onpointercancel=()=>{if(drag){drag=null;save()}};
+cv.ondblclick=()=>{snap();S.x=540;S.y=960;draw()};
+
+const usesPro=()=>!IS_PRO&&(S.font>=FREE_FONTS||!FREE_STYLES.includes(S.style));
+const blob=()=>new Promise(r=>{render(cx);const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.drawImage(cv,0,0);
+ if(usesPro()){c.save();c.font='700 34px Vazirmatn, sans-serif';const m=lang==='fa'?'ساخته‌شده با فونت استوری · نسخه رایگان':'Made with Font Story · free version';c.direction=lang==='fa'?'rtl':'ltr';const w=c.measureText(m).width+44;c.fillStyle='rgba(0,0,0,.55)';rr(c,(W-w)/2,H-150,w,62,31);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(m,W/2,H-118);
+  c.globalAlpha=.12;c.font='900 120px Vazirmatn, sans-serif';c.translate(W/2,H/2);c.rotate(-.5);c.fillText('FONT STORY',0,0);c.restore()}
+ o.toBlob(r,'image/png')});
+$('save').onclick=async()=>{const b=await blob();$('wmNote').hidden=!usesPro();$('out').src=URL.createObjectURL(b);$('modal').classList.add('show');$('close').focus()};
+$('close').onclick=()=>$('modal').classList.remove('show');
+$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('show')};
+$('copy').onclick=async()=>{try{const b=await blob();await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast(t('copied'))}catch(e){toast(t('noCopy'))}};
+$('lang').onclick=()=>{const old=t('deft').replace(/\\n/g,'\n');lang=lang==='fa'?'en':'fa';try{localStorage.setItem(LK,lang)}catch(e){}if(S.text===old)S.text=t('deft').replace(/\\n/g,'\n');buildUI()};
+$('cycle').onclick=e=>{const b=e.target.closest('button');if(b){cycle=b.dataset.v;prices()}};
+$('buy').onclick=()=>{$('payTitle').textContent=t('payTitle').replace('{c}',cycle==='m'?t('monthly'):t('yearly'));$('payPrice').innerHTML=$('pPro').innerHTML;$('pay').classList.add('show');$('payClose').focus()};
+$('payClose').onclick=()=>$('pay').classList.remove('show');
+$('pay').onclick=e=>{if(e.target.id==='pay')$('pay').classList.remove('show')};
+$('useFree').onclick=()=>document.querySelector('.app').scrollIntoView({behavior:'smooth'});
+$('wmPro').onclick=()=>$('modal').classList.remove('show');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal').classList.remove('show');$('pay').classList.remove('show')}if((e.ctrlKey||e.metaKey)&&e.key==='z'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();$('undo').click()}});
+
+buildUI();
+document.fonts.ready.then(()=>Promise.all(FONTS.map(f=>document.fonts.load(`${f[2]} 40px "${f[0]}"`,'سلام Hi').catch(()=>{})))).then(()=>render(cx));
+}
+</script>
+</body>
+</html>
