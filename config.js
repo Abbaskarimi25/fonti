@@ -1,0 +1,1 @@
+window.FONTI_API='';
