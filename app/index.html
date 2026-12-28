@@ -986,7 +986,9 @@ function afterCss(){Promise.all(curFonts().map(f=>document.fonts.load(`${f[2]} 8
 {const ln=document.querySelector('link[href*="fonts.googleapis.com/css2"]');if(!ln||ln.media==='all')afterCss();else ln.addEventListener('load',()=>setTimeout(afterCss,0),{once:true})}
 let fdT;document.fonts.addEventListener('loadingdone',()=>{clearTimeout(fdT);fdT=setTimeout(()=>{if(!$('home').hidden)thumbs();draw();if(tool==='tpl'){for(const k in THUMB)delete THUMB[k];const st=sheet.scrollTop;buildSheet();sheet.scrollTop=st}},150)});
 refresh().then(checkReturn);
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let rl=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&$('editor').hidden){rl=true;location.reload()}});
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
 
 })();
 </script>
