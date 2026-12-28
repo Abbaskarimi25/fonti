@@ -1,70 +1,24 @@
 {
   "id": "./",
-  "name": "فونتی | Fonti — استوری‌ساز فارسی",
-  "short_name": "فونتی",
-  "description": "ساخت استوری اینستاگرام با ۴۵ فونت فارسی و انگلیسی، ۱۵ استایل متن و ۱۸ قالب آماده.",
-  "lang": "fa",
-  "dir": "rtl",
+  "name": "Fonti — story maker | فونتی",
+  "short_name": "Fonti",
+  "description": "Make Instagram stories with 24 ready templates and 45 fonts, in Persian, English, French and Arabic.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0e0e10",
-  "theme_color": "#ff4d5e",
-  "categories": [
-    "photo",
-    "design",
-    "social",
-    "productivity"
-  ],
+  "background_color": "#faf7ff",
+  "theme_color": "#7c3aed",
+  "categories": ["photo", "design", "social", "productivity"],
   "icons": [
-    {
-      "src": "../icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "../icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "../icons/maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    {"src": "../icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "../icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "screenshots": [
-    {
-      "src": "../screenshots/shot1.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "قالب‌های آماده"
-    },
-    {
-      "src": "../screenshots/shot2.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "فونت‌ها و استایل‌ها"
-    },
-    {
-      "src": "../screenshots/shot3.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "کاور استوری"
-    },
-    {
-      "src": "../screenshots/wide.png",
-      "sizes": "1600x1000",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "فونتی روی کامپیوتر"
-    }
+    {"src": "../screenshots/shot1.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Templates"},
+    {"src": "../screenshots/shot2.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Editor"},
+    {"src": "../screenshots/shot3.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "Gratitude template"},
+    {"src": "../screenshots/wide.png", "sizes": "1600x1000", "type": "image/png", "form_factor": "wide", "label": "Fonti on a computer"}
   ]
 }
