@@ -831,7 +831,7 @@ function tplSheet(){const li=L();
   TPLS.filter(tp=>tcat==='all'||tp.cat===tcat).map(tp=>`<button type="button" class="${mode==='tpl'&&TS.id===tp.id?'on':''}" data-act="pick" data-v="${tp.id}"><div class="th"><img src="${thumbURL(tp)}" alt="" loading="lazy"></div>${esc(tp.n[li])}</button>`).join('')+'</div>'}
 function pickTpl(v){if(v==='free')mode='free';else{mode='tpl';if(TS.id!==v){TS.id=v;TS.pal=0;TS.font=-1;TS.scale=100;tphoto=null}}
  hist=[];$('eTitle').textContent=mode==='tpl'?curT().n[L()]:t('blank');const st=sheet.scrollTop;buildTools();buildSheet();sheet.scrollTop=st;draw()}
-function startEditor(){let m=null;try{m=localStorage.getItem('fonti.mode')}catch(e){}mode=m==='tpl'?'tpl':'free';tool='text';$('home').hidden=true;$('editor').hidden=false;
+function startEditor(){mode='free';tool='text';$('home').hidden=true;$('editor').hidden=false;
  $('eTitle').textContent=mode==='tpl'?curT().n[L()]:t('blank');buildTools();buildSheet();draw();requestAnimationFrame(fit)}
 
 // ----- server -----
