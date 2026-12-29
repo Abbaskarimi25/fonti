@@ -7,7 +7,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#faf7ff",
+  "background_color": "#0f0b1e",
   "theme_color": "#7c3aed",
   "categories": ["photo", "design", "social", "productivity"],
   "icons": [
